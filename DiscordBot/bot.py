@@ -8,6 +8,7 @@ import re
 import requests
 from report import Report
 import pdb
+from datetime import datetime
 
 # Set up logging to the console
 logger = logging.getLogger('discord')
@@ -34,6 +35,7 @@ class ModBot(discord.Client):
         self.group_num = None
         self.mod_channels = {} # Map from guild to the mod channel id for that guild
         self.reports = {} # Map from user IDs to the state of their report
+        self.flagged_messages = {} # Track messages flagged for review
 
     async def on_ready(self):
         print(f'{self.user.name} has connected to Discord! It is these guilds:')
@@ -73,8 +75,15 @@ class ModBot(discord.Client):
     async def handle_dm(self, message):
         # Handle a help message
         if message.content == Report.HELP_KEYWORD:
-            reply =  "Use the `report` command to begin the reporting process.\n"
-            reply += "Use the `cancel` command to cancel the report process.\n"
+            reply =  "**Discord Bot Help - Trust & Safety Reporting**\n\n"
+            reply += "🔹 Use the `report` command to begin the reporting process\n"
+            reply += "🔹 Use the `cancel` command to cancel the report process\n\n"
+            reply += "**Report Categories:**\n"
+            reply += "• Spam (fraud, solicitation, impersonation)\n"
+            reply += "• Offensive content (hate speech, explicit content)\n"
+            reply += "• Harassment (bullying, targeted attacks)\n"
+            reply += "• Imminent danger (threats, self-harm)\n\n"
+            reply += "Reports are reviewed by our moderation team and may result in content removal, warnings, or account sanctions."
             await message.channel.send(reply)
             return
 
@@ -89,7 +98,7 @@ class ModBot(discord.Client):
         if author_id not in self.reports:
             self.reports[author_id] = Report(self)
 
-        # Let the report class handle this message; forward all the messages it returns to uss
+        # Let the report class handle this message; forward all the messages it returns to us
         responses = await self.reports[author_id].handle_message(message)
         for r in responses:
             await message.channel.send(r)
@@ -103,28 +112,64 @@ class ModBot(discord.Client):
         if not message.channel.name == f'group-{self.group_num}':
             return
 
-        # Forward the message to the mod channel
-        mod_channel = self.mod_channels[message.guild.id]
-        await mod_channel.send(f'Forwarded message:\n{message.author.name}: "{message.content}"')
+        # Evaluate the message for potential issues
         scores = self.eval_text(message.content)
-        await mod_channel.send(self.code_format(scores))
+        
+        # Only forward to mod channel if there might be an issue
+        # For now, forward all messages but in a more organized way
+        mod_channel = self.mod_channels[message.guild.id]
+        
+        # Create a simple embed for better formatting
+        embed = discord.Embed(
+            title="💬 Message Monitor",
+            description=f"**Author:** {message.author.name}\n**Content:** {message.content}",
+            color=0x3498db,
+            timestamp=datetime.now()
+        )
+        embed.add_field(
+            name="Evaluation",
+            value=self.code_format(scores),
+            inline=False
+        )
+        embed.add_field(
+            name="Channel",
+            value=f"#{message.channel.name}",
+            inline=True
+        )
+        embed.add_field(
+            name="Message ID",
+            value=message.id,
+            inline=True
+        )
+        
+        await mod_channel.send(embed=embed)
 
     
     def eval_text(self, message):
-        ''''
-        TODO: Once you know how you want to evaluate messages in your channel, 
-        insert your code here! This will primarily be used in Milestone 3. 
         '''
-        return message
+        Basic content evaluation for demonstration.
+        In Milestone 3, this would be replaced with ML models or more sophisticated detection.
+        '''
+        # Simple keyword-based flagging for demonstration
+        flagged_keywords = ['hate', 'stupid', 'kill', 'die', 'threat', 'attack']
+        message_lower = message.lower()
+        
+        flags = []
+        for keyword in flagged_keywords:
+            if keyword in message_lower:
+                flags.append(keyword)
+        
+        if flags:
+            return f"⚠️ Potential issues detected: {', '.join(flags)}"
+        
+        return "✅ No issues detected"
 
     
     def code_format(self, text):
-        ''''
-        TODO: Once you know how you want to show that a message has been 
-        evaluated, insert your code here for formatting the string to be 
-        shown in the mod channel. 
         '''
-        return "Evaluated: '" + text+ "'"
+        Format the evaluation results for display in the mod channel
+        '''
+        return text
 
 
 client = ModBot()

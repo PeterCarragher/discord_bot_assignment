@@ -127,10 +127,17 @@ python init_server.py data/example_messages.csv <WEBHOOK_URL>
 ```
 
 If there are any issues, carefully check the format of your dataset.
+
 For more information on Discord's webhooks, refer to the following [documentation](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks).
 
 ### [Optional] Setting up your own server
 If you want to test out additional permissions/channels/features without having to wait for the TAs to make changes for you, you are welcome to create your own Discord server and invite your bot there instead! The starter code should support having the bot on multiple servers at once. If you do make your server, make sure to add a `group-#` and `group-#-mod` channel, as the bot’s code relies on having those channels for it to work properly. Just know that you’ll eventually need to move back into the 152 server. 
+
+If you set up your own server and would like to use the init_server.py script to pre-populate it with your dataset, you will need to add a Webhook to the relevant channel. To create a webhook:
+	1. Go to your Discord server
+	2. Click Settings (gear icon) > Integrations > Webhooks
+	3. Click "New Webhook" and copy the webhook URL
+	4. Select the relevant channel for the Webhook
 
 ## Guide To The Starter Code
 

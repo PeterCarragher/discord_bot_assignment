@@ -16,29 +16,11 @@ class ChannelSeeder:
     def __init__(self, webhook_url: str):
         """
         Initialize with a webhook URL for the target channel.
-        
-        To create a webhook:
-        1. Go to your Discord channel
-        2. Click Settings (gear icon) > Integrations > Webhooks
-        3. Click "New Webhook" and copy the webhook URL
         """
         self.webhook_url = webhook_url
         self.bot_avatars = {}  # Map bot names to avatar URLs
         
-    def load_edge_list(self, filepath: str) -> List[tuple]:
-        """
-        Load bot-bot friendship connections from CSV.
-        Expected format: bot1_name, bot2_name
-        """
-        edges = []
-        with open(filepath, 'r') as f:
-            reader = csv.reader(f)
-            next(reader, None)  # Skip header if present
-            for row in reader:
-                if len(row) >= 2:
-                    edges.append((row[0].strip(), row[1].strip()))
-        return edges
-    
+
     def load_messages(self, filepath: str) -> List[Dict]:
         """
         Load messages from CSV.

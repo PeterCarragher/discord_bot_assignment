@@ -5,6 +5,7 @@ import time
 from typing import List, Dict
 import asyncio
 import discord
+import sys
 
 class ChannelSeeder:
     """
@@ -117,13 +118,10 @@ class ChannelSeeder:
 # Example usage
 if __name__ == "__main__":
     # You need to create a webhook in your Discord channel first
-    WEBHOOK_URL = "https://discord.com/api/webhooks/1447614305859141786/B9LBy50GeArvGOO30ELcy5TQ1nwrS8fyRTT--QNRjr-oIbfgcuA9HUt7CvPJuW-g0QRf"
+    dataset = sys.argv[1]  # Pass dataset path as command line argument
+    WEBHOOK_URL = sys.argv[2]  # Pass webhook URL as command line argument
     
     seeder = ChannelSeeder(WEBHOOK_URL)
-    
-    # Load and display edge list (for reference/later use)
-    edges = seeder.load_edge_list('data/bot_edges.csv')
-    print(f"Loaded {len(edges)} bot-bot connections")
-    
+
     # Seed the channel with messages
-    seeder.seed_channel('data/messages.csv', delay=0.6)
+    seeder.seed_channel(dataset, delay=0.6)

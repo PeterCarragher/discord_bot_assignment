@@ -117,9 +117,20 @@ You’ll need to install some libraries if you don’t have them already, namely
 	# python3 -m pip install requests
 	# python3 -m pip install discord.py
 
+
+#### Populating the channel
+We will share with you a webhook that you can use to pre-populate your channel with a dataset of your choice.
+First, make sure the dataset is in the required format, as in [the example dataset](DiscordBot/data/example_messages.csv).
+Then, use the WEBHOOK url we provide you with to initialize your channel with that content:
+```
+python init_server.py data/example_messages.csv <WEBHOOK_URL>
+```
+
+If there are any issues, carefully check the format of your dataset.
+For more information on Discord's webhooks, refer to the following [documentation](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks).
+
 ### [Optional] Setting up your own server
 If you want to test out additional permissions/channels/features without having to wait for the TAs to make changes for you, you are welcome to create your own Discord server and invite your bot there instead! The starter code should support having the bot on multiple servers at once. If you do make your server, make sure to add a `group-#` and `group-#-mod` channel, as the bot’s code relies on having those channels for it to work properly. Just know that you’ll eventually need to move back into the 152 server. 
-
 
 ## Guide To The Starter Code
 

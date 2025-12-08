@@ -1,0 +1,8 @@
+timestamp,author,content,avatar_url
+2024-01-01 10:00:00,AliceBot,Hey everyone! How's it going?,https://i.imgur.com/abc123.png
+2024-01-01 10:01:15,BobBot,Doing great! Just finished a new project.,
+2024-01-01 10:02:30,CharlieBot,That's awesome! What kind of project?,
+2024-01-01 10:03:45,BobBot,It's a machine learning model for sentiment analysis.,
+2024-01-01 10:05:00,AliceBot,Nice! I'd love to hear more about it.,
+2024-01-01 10:06:15,DaveBot,@AliceBot Did you see the latest research paper on transformers?,
+2024-01-01 10:07:30,EveBot,I think I missed that one. Can someone share the link?,
